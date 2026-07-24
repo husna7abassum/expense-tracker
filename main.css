@@ -1,0 +1,221 @@
+:root {
+    --bg-body: #FDFCF5;
+    --primary-income: #AEC6CF;
+    --secondary-expense: #FFB7B2;
+    --text-main: #4A4A4A;
+    --card-bg: #FFFFFF;
+    
+    /* Chart / Accent Palette */
+    --pastel-lavender: #B39DDB;
+    --pastel-sky: #81D4FA;
+    --pastel-green: #A5D6A7;
+    --pastel-yellow: #FFF59D;
+
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+}
+
+.app-header h1 {
+    font-size: 2.2rem;
+    color: #333;
+    letter-spacing: -0.5px;
+}
+
+.app-header p {
+    color: #777;
+    font-size: 0.95rem;
+    margin-top: 0.3rem;
+}
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Cards Shared Styling */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Summary Grid */
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+.summary-card {
+    text-align: center;
+    border-top: 5px solid transparent;
+}
+
+.summary-card.balance { border-top-color: var(--pastel-lavender); }
+.summary-card.income { border-top-color: var(--primary-income); }
+.summary-card.expense { border-top-color: var(--secondary-expense); }
+
+.summary-card .amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+/* Charts Grid */
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.chart-wrapper {
+    position: relative;
+    max-height: 260px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Layout Split */
+.grid-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .grid-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.7rem;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    outline: none;
+    background-color: #FAF9F5;
+    font-size: 0.95rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary-income);
+    border: none;
+    border-radius: 8px;
+    color: #2C3E50;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-submit:hover {
+    filter: brightness(0.95);
+}
+
+/* Transaction List */
+.history-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-list {
+    list-style: none;
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background-color: #FAF9F6;
+    border-left: 5px solid transparent;
+}
+
+.transaction-item.income { border-left-color: var(--primary-income); }
+.transaction-item.expense { border-left-color: var(--secondary-expense); }
+
+.item-details strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.item-details span {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.item-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #CC0000;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.app-footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    color: #888;
+}
